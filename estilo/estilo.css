@@ -123,4 +123,5 @@ th {
 /* Especificidad: 011 */
 input[type="search"] {
     border: none;
+    font-size: 1.25em;
 }
