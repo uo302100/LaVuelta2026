@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
            targetNamespace="http://www.uniovi.es"
            xmlns="http://www.uniovi.es"
@@ -9,7 +9,7 @@
 		<xs:complexType>
 			<xs:sequence>
 				<xs:element name="nombre" type="xs:string" />
-				<xs:element name="numero" type="xs:positiveInteger" />
+				<xs:element name="numero" type="tipoNumeroEtapa" />
 				<xs:element name="longitud" type="tipoMedidaFloat" />
 				<xs:element name="fecha" type="xs:date" />
 				<xs:element name="tiempo_ganador" type="xs:time" />
@@ -17,7 +17,7 @@
 				<xs:element name="desnivel" type="tipoMedidaInteger" />
 				<xs:element name="lugar_salida" type="xs:string" />
 				<xs:element name="lugar_llegada" type="xs:string" />
-				<xs:element name="tipo" type="xs:string" />
+				<xs:element name="tipo" type="tipoDeEtapa" />
 				<xs:element name="referencias" type="tipoReferencias" />
 				<xs:element name="galeria_fotos" type="tipoGaleriaFotos" />
 				<xs:element name="galeria_videos" type="tipoGaleriaVideos" />
@@ -32,6 +32,35 @@
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
+
+	<!-- Número de etapa: La Vuelta tiene 21 etapas -->
+	<xs:simpleType name="tipoNumeroEtapa">
+		<xs:restriction base="xs:positiveInteger">
+			<xs:minInclusive value="1" />
+			<xs:maxInclusive value="21" />
+		</xs:restriction>
+	</xs:simpleType>
+
+	<!-- Valores permitidos para el tipo de etapa y el tipo de hito -->
+	<xs:simpleType name="tipoDeEtapa">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Llana" />
+			<xs:enumeration value="Media montaña" />
+			<xs:enumeration value="Montaña" />
+			<xs:enumeration value="Contrarreloj individual" />
+			<xs:enumeration value="Contrarreloj por equipos" />
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="tipoDeHito">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Puerto de 1ª categoría" />
+			<xs:enumeration value="Puerto de 2ª categoría" />
+			<xs:enumeration value="Puerto de 3ª categoría" />
+			<xs:enumeration value="Puerto de categoría especial" />
+			<xs:enumeration value="Sprint Intermedio" />
+		</xs:restriction>
+	</xs:simpleType>
 
 	<!-- Tipos complejos para medidas numéricas con atributos -->
 	<xs:complexType name="tipoMedidaFloat">
@@ -60,27 +89,57 @@
 	<!-- Galerías Multimedia -->
 	<xs:complexType name="tipoGaleriaFotos">
 		<xs:sequence>
-			<xs:element name="fotografia" type="xs:string" maxOccurs="unbounded" />
+			<xs:element name="fotografia" type="xs:string" minOccurs="1" maxOccurs="5" />
 		</xs:sequence>
 	</xs:complexType>
 
 	<xs:complexType name="tipoGaleriaVideos">
 		<xs:sequence>
-			<xs:element name="video" type="xs:string" minOccurs="0" maxOccurs="unbounded" />
+			<xs:element name="video" type="xs:string" minOccurs="1" maxOccurs="3" />
 		</xs:sequence>
 	</xs:complexType>
 
 	<xs:complexType name="tipoGaleriaPodcasts">
 		<xs:sequence>
-			<xs:element name="podcast" type="xs:string" minOccurs="0" maxOccurs="unbounded" />
+			<xs:element name="podcast" type="xs:string" minOccurs="1" maxOccurs="3" />
 		</xs:sequence>
 	</xs:complexType>
 
 	<!-- Coordenadas Geográficas -->
+	<xs:simpleType name="rangoLongitudGeo">
+		<xs:restriction base="xs:decimal">
+			<xs:minInclusive value="-180" />
+			<xs:maxInclusive value="180" />
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="rangoLatitudGeo">
+		<xs:restriction base="xs:decimal">
+			<xs:minInclusive value="-90" />
+			<xs:maxInclusive value="90" />
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:complexType name="tipoLongitudGeo">
+		<xs:simpleContent>
+			<xs:extension base="rangoLongitudGeo">
+				<xs:attribute name="unidades" type="xs:string" use="required" />
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+
+	<xs:complexType name="tipoLatitudGeo">
+		<xs:simpleContent>
+			<xs:extension base="rangoLatitudGeo">
+				<xs:attribute name="unidades" type="xs:string" use="required" />
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+
 	<xs:complexType name="tipoCoordenadas">
 		<xs:sequence>
-			<xs:element name="longitud_geo" type="tipoMedidaFloat" />
-			<xs:element name="latitud_geo" type="tipoMedidaFloat" />
+			<xs:element name="longitud_geo" type="tipoLongitudGeo" />
+			<xs:element name="latitud_geo" type="tipoLatitudGeo" />
 			<xs:element name="altitud_geo" type="tipoMedidaInteger" />
 		</xs:sequence>
 	</xs:complexType>
@@ -95,9 +154,9 @@
 	<xs:complexType name="tipoHito">
 		<xs:sequence>
 			<xs:element name="nombre_hito" type="xs:string" />
-			<xs:element name="tipo_hito" type="xs:string" />
-			<xs:element name="longitud_geo" type="tipoMedidaFloat" />
-			<xs:element name="latitud_geo" type="tipoMedidaFloat" />
+			<xs:element name="tipo_hito" type="tipoDeHito" />
+			<xs:element name="longitud_geo" type="tipoLongitudGeo" />
+			<xs:element name="latitud_geo" type="tipoLatitudGeo" />
 			<xs:element name="altitud_geo" type="tipoMedidaInteger" />
 			<xs:element name="distancia_salida" type="tipoMedidaFloat" />
 		</xs:sequence>
@@ -120,8 +179,9 @@
 
 	<xs:complexType name="tipoPuntoAnonimo">
 		<xs:sequence>
-			<xs:element name="longitud_geo" type="tipoMedidaFloat" />
-			<xs:element name="latitud_geo" type="tipoMedidaFloat" />
+			<xs:element name="nombre_punto" type="xs:string" minOccurs="0" />
+			<xs:element name="longitud_geo" type="tipoLongitudGeo" />
+			<xs:element name="latitud_geo" type="tipoLatitudGeo" />
 			<xs:element name="altitud_geo" type="tipoMedidaInteger" />
 			<xs:element name="distancia_salida" type="tipoMedidaFloat" />
 		</xs:sequence>

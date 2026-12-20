@@ -77,7 +77,8 @@
 <!ATTLIST distancia_salida unidades CDATA #REQUIRED>
 
 <!ELEMENT puntos_anonimos (punto_anonimo*)>
-<!ELEMENT punto_anonimo (longitud_geo, latitud_geo, altitud_geo, distancia_salida)>
+<!ELEMENT punto_anonimo (nombre_punto?, longitud_geo, latitud_geo, altitud_geo, distancia_salida)>
+<!ELEMENT nombre_punto (#PCDATA)>
 
 <!ELEMENT clasificacion_etapa (ciclista, ciclista, ciclista)>
 <!ELEMENT clasificacion_general (ciclista, ciclista, ciclista)>

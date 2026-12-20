@@ -11,7 +11,7 @@
 	<desnivel unidades="m">2256</desnivel>
 	<lugar_salida>Cortegana</lugar_salida>
 	<lugar_llegada>La Rábida (Palos de la Frontera)</lugar_llegada>
-	<tipo>Ondulada</tipo>
+	<tipo>Media montaña</tipo>
 	
 	<referencias>
 		<referencia>https://www.lavuelta.es</referencia>
@@ -79,12 +79,14 @@
 			<distancia_salida unidades="km">16.1</distancia_salida>
 		</punto_anonimo>
 		<punto_anonimo>
+			<nombre_punto>Fuenteheridos</nombre_punto>
 			<longitud_geo unidades="grados">-6.650094</longitud_geo>
 			<latitud_geo unidades="grados">37.903110</latitud_geo>
 			<altitud_geo unidades="m">733</altitud_geo>
 			<distancia_salida unidades="km">21.9</distancia_salida>
 		</punto_anonimo>
 		<punto_anonimo>
+			<nombre_punto>Aracena</nombre_punto>
 			<longitud_geo unidades="grados">-6.557594</longitud_geo>
 			<latitud_geo unidades="grados">37.895931</latitud_geo>
 			<altitud_geo unidades="m">714</altitud_geo>
@@ -121,6 +123,7 @@
 			<distancia_salida unidades="km">52.7</distancia_salida>
 		</punto_anonimo>
 		<punto_anonimo>
+			<nombre_punto>Minas de Riotinto</nombre_punto>
 			<longitud_geo unidades="grados">-6.593383</longitud_geo>
 			<latitud_geo unidades="grados">37.698961</latitud_geo>
 			<altitud_geo unidades="m">422</altitud_geo>
@@ -157,6 +160,7 @@
 			<distancia_salida unidades="km">102.6</distancia_salida>
 		</punto_anonimo>
 		<punto_anonimo>
+			<nombre_punto>La Palma del Condado</nombre_punto>
 			<longitud_geo unidades="grados">-6.553156</longitud_geo>
 			<latitud_geo unidades="grados">37.393493</latitud_geo>
 			<altitud_geo unidades="m">81</altitud_geo>
@@ -175,18 +179,21 @@
 			<distancia_salida unidades="km">124.5</distancia_salida>
 		</punto_anonimo>
 		<punto_anonimo>
+			<nombre_punto>Lucena del Puerto</nombre_punto>
 			<longitud_geo unidades="grados">-6.729260</longitud_geo>
 			<latitud_geo unidades="grados">37.303960</latitud_geo>
 			<altitud_geo unidades="m">89</altitud_geo>
 			<distancia_salida unidades="km">136.0</distancia_salida>
 		</punto_anonimo>
 		<punto_anonimo>
+			<nombre_punto>Moguer</nombre_punto>
 			<longitud_geo unidades="grados">-6.838510</longitud_geo>
 			<latitud_geo unidades="grados">37.275590</latitud_geo>
 			<altitud_geo unidades="m">56</altitud_geo>
 			<distancia_salida unidades="km">147.2</distancia_salida>
 		</punto_anonimo>
 		<punto_anonimo>
+			<nombre_punto>Palos de la Frontera</nombre_punto>
 			<longitud_geo unidades="grados">-6.894710</longitud_geo>
 			<latitud_geo unidades="grados">37.234570</latitud_geo>
 			<altitud_geo unidades="m">10</altitud_geo>

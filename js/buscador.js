@@ -7,12 +7,12 @@ class Buscador {
         const entrada = document.querySelector("search input");
         entrada.addEventListener("keypress", function (event) {
             if (event.key === "Enter") {
-                this.buscar();
+                this.buscar(event);
             }
         }.bind(this));
     }
 
-    buscar() {
+    buscar(event) {
         this.limpiar_busqueda();
         const resultados = [];
         const texto_buscar = document.querySelector("search input").value;
@@ -39,6 +39,12 @@ class Buscador {
                     return marca;
                 }));
             });
+
+            const primero = document.querySelector("main :not(option) > mark");
+            if (primero) {
+                event.preventDefault();
+                primero.scrollIntoView({ block: "center" });
+            }
         }
     }
 
