@@ -70,7 +70,7 @@
 <!ELEMENT hito (nombre_hito, tipo_hito, longitud_geo, latitud_geo, altitud_geo, distancia_salida)>
 <!ELEMENT nombre_hito (#PCDATA)>
 <!ELEMENT tipo_hito (#PCDATA)>
-<!-- ATRIBUTO AÑADIDO: permite indicar si el hito (puerto o sprint) es bonificable -->
+<!-- Indica si el hito es bonificable -->
 <!ATTLIST hito bonificable (si|no) "no">
 
 <!ELEMENT distancia_salida (#PCDATA)>

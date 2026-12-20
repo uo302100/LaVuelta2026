@@ -1,7 +1,7 @@
 import xml.etree.ElementTree as ET
 
 class KmlGenerator:
-    """Clase encargada de leer el archivo XML mediante XPath y generar la planimetría KML."""
+    """Genera la planimetría de la etapa en formato KML."""
 
     def __init__(self, xml_filename, kml_filename):
         self.xml_filename = xml_filename
@@ -59,7 +59,7 @@ class KmlGenerator:
 """
 
     def obtener_coordenadas_elemento(self, elem):
-        """Extrae la tupla (longitud, latitud, altitud, distancia) de un elemento XML."""
+        """Devuelve la longitud, la latitud, la altitud y la distancia a la salida de un punto."""
         lon = elem.find('ns:longitud_geo', self.namespaces).text.strip()
         lat = elem.find('ns:latitud_geo', self.namespaces).text.strip()
         alt = elem.find('ns:altitud_geo', self.namespaces).text.strip()
@@ -72,21 +72,20 @@ class KmlGenerator:
     def generar_kml(self):
         root = self.cargar_xml()
 
-        # Coordenadas de Salida
+        # Salida
         salida = root.find('ns:coordenadas_salida', self.namespaces)
         l_salida, lat_salida, alt_salida, _ = self.obtener_coordenadas_elemento(salida)
         lugar_salida = root.find('ns:lugar_salida', self.namespaces).text.strip()
 
-        # Coordenadas de Llegada
+        # Llegada
         llegada = root.find('ns:coordenadas_llegada', self.namespaces)
         l_llegada, lat_llegada, alt_llegada, _ = self.obtener_coordenadas_elemento(llegada)
         lugar_llegada = root.find('ns:lugar_llegada', self.namespaces).text.strip()
 
-        # Extraer Hitos y Puntos Anónimos mediante XPath
+        # Hitos y puntos anónimos
         hitos = root.findall('.//ns:hito', self.namespaces)
         puntos_anonimos = root.findall('.//ns:punto_anonimo', self.namespaces)
 
-        # Crear una lista unificada de todos los puntos intermedios para ordenarlos por distancia
         lista_puntos = []
 
         for h in hitos:
@@ -108,7 +107,7 @@ class KmlGenerator:
                 'lon': lon, 'lat': lat, 'alt': alt, 'dist': dist
             })
 
-        # ORDENAR TODOS LOS PUNTOS POR SU DISTANCIA DESDE LA SALIDA
+        # Ordenar los puntos por distancia a la salida
         lista_puntos.sort(key=lambda x: x['dist'])
 
         with open(self.kml_filename, 'w', encoding='utf-8') as f:
@@ -118,7 +117,7 @@ class KmlGenerator:
             f.write('    <name>Planimetría Etapa 16</name>\n')
             f.write(self.obtener_estilos_kml())
 
-            # Marcador de Salida (Rojo)
+            # Salida en rojo
             f.write('    <Placemark>\n')
             f.write(f'      <name>Salida: {lugar_salida}</name>\n')
             f.write('      <styleUrl>#estiloRojo</styleUrl>\n')
@@ -127,10 +126,9 @@ class KmlGenerator:
             f.write('      </Point>\n')
             f.write('    </Placemark>\n')
 
-            # Inicializar la secuencia de coordenadas para la línea
             coordenadas_linea = [f"{l_salida},{lat_salida},{alt_salida}"]
 
-            # Escribir Marcadores Intermedios (Hitos y Puntos Anónimos)
+            # Puertos en verde, sprints en azul y puntos anónimos en amarillo
             for punto in lista_puntos:
                 if punto['tipo_nodo'] == 'hito':
                     estilo = "#estiloVerde" if "Puerto" in punto['tipo'] else "#estiloAzul"
@@ -147,7 +145,7 @@ class KmlGenerator:
 
                 coordenadas_linea.append(f"{punto['lon']},{punto['lat']},{punto['alt']}")
 
-            # Marcador de Llegada (Rojo)
+            # Llegada en rojo
             f.write('    <Placemark>\n')
             f.write(f'      <name>Llegada: {lugar_llegada}</name>\n')
             f.write('      <styleUrl>#estiloRojo</styleUrl>\n')
@@ -158,7 +156,7 @@ class KmlGenerator:
 
             coordenadas_linea.append(f"{l_llegada},{lat_llegada},{alt_llegada}")
 
-            # Línea continua trazada
+            # Línea del recorrido
             f.write('    <Placemark>\n')
             f.write('      <name>Recorrido Etapa 16</name>\n')
             f.write('      <styleUrl>#estiloLinea</styleUrl>\n')
@@ -175,7 +173,7 @@ class KmlGenerator:
             f.write('  </Document>\n')
             f.write('</kml>\n')
 
-        print("Archivo 'etapa.kml' generado con éxito y ordenado secuencialmente.")
+        print("Archivo etapa.kml generado")
 
 if __name__ == '__main__':
     generador = KmlGenerator('etapaEsquema.xml', 'etapa.kml')

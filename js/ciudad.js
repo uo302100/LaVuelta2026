@@ -1,33 +1,32 @@
 class Ciudad {
 
-    constructor (ciudad, pais, gentilicio){
+    constructor(ciudad, pais, gentilicio) {
         this.ciudad = ciudad;
         this.pais = pais;
         this.gentilicio = gentilicio;
-        
     }
 
     rellenarAtributos(cantidadPoblacion, latitud, longitud, altitud) {
-    this.cantidadPoblacion = cantidadPoblacion;
-    this.latitud = latitud;
-    this.longitud = longitud;
-    this.altitud = altitud;
-}
+        this.cantidadPoblacion = cantidadPoblacion;
+        this.latitud = latitud;
+        this.longitud = longitud;
+        this.altitud = altitud;
+    }
 
-    getCiudad(){
+    getCiudad() {
         return this.ciudad;
     }
 
-    getPais(){
+    getPais() {
         return this.pais;
     }
 
-    getInformacionSecundaria(){
+    getInformacionSecundaria() {
         return "<ul><li>Gentilicio: " + this.gentilicio + "</li>"
              + "<li>Población: " + this.cantidadPoblacion + " habitantes</li></ul>";
     }
 
-    escribeCoordenadas(){
+    escribeCoordenadas() {
         const parrafo = document.createElement("p");
         parrafo.textContent = "Coordenadas: latitud " + this.latitud
             + ", longitud " + this.longitud + ", altitud " + this.altitud + " m";

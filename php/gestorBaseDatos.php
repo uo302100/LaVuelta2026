@@ -130,11 +130,11 @@ class GestorBaseDatos
             return "Error al reinicializar la base de datos: " . $e->getMessage();
         } finally {
             if ($conexion !== null) {
-                /* Reactiva las claves foráneas aunque el script haya fallado a mitad */
+                /* Reactiva las claves foráneas */
                 try {
                     $conexion->query("SET FOREIGN_KEY_CHECKS = 1");
                 } catch (Exception $e) {
-                    /* La conexión ya no admite consultas: se cierra igualmente */
+                    /* La conexión se cierra igualmente */
                 }
                 $conexion->close();
             }
@@ -456,7 +456,7 @@ class GestorBaseDatos
         $sentencia->execute();
         $resultado = $sentencia->get_result();
 
-        /* Agrupa los tiempos por etapa y equipo (ya vienen ordenados de menor a mayor) */
+        /* Tiempos por etapa y equipo, ordenados de menor a mayor */
         $tiemposPorEtapa = [];
         $equipos = [];
         while ($fila = $resultado->fetch_assoc()) {
@@ -466,7 +466,6 @@ class GestorBaseDatos
         }
         $sentencia->close();
 
-        /* Suma los 3 mejores tiempos de cada equipo en cada etapa y acumula el total */
         $totales = [];
         foreach ($tiemposPorEtapa as $tiemposEquipos) {
             foreach ($tiemposEquipos as $idEquipo => $tiempos) {

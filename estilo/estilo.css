@@ -51,6 +51,11 @@ footer a {
     text-decoration: none;
 }
 
+/* Especificidad: 002 */
+header > button {
+    font-size: 2em;
+}
+
 /* Especificidad: 001, 001, 001, 001, 001, 001 */
 h1,
 h2,

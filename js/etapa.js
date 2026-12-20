@@ -138,6 +138,7 @@ class Etapa {
     limpiarSelector() {
         $("main > label").remove();
         $("main > input").remove();
+        $("main > p").remove();
     }
 }
 
